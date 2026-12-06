@@ -4,8 +4,8 @@
 
 **A polished, offline-ready suite of everyday tools — built with plain HTML, CSS and JavaScript.**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20App-22c55e?style=for-the-badge&logo=githubpages&logoColor=white)](https://542bheemsingh-cmd.github.io/Flip-watch/)
-[![PWA](https://img.shields.io/badge/PWA-installable%20%2B%20offline-7c3aed?style=for-the-badge)](https://542bheemsingh-cmd.github.io/Flip-watch/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20App-22c55e?style=for-the-badge&logo=githubpages&logoColor=white)](https://bajrangteam.github.io/Flip-watch/)
+[![PWA](https://img.shields.io/badge/PWA-installable%20%2B%20offline-7c3aed?style=for-the-badge)](https://bajrangteam.github.io/Flip-watch/)
 [![No dependencies](https://img.shields.io/badge/runtime-zero%20dependencies-f59e0b?style=for-the-badge)](#tech-stack)
 
 <img src="assets/dashboard-dark.png" alt="Flip Watch dashboard" width="820">
@@ -158,7 +158,7 @@ Flip-watch/
 The app is fully static, but the PDF reader and the service worker need to be served over HTTP (not `file://`).
 
 ```bash
-git clone https://github.com/542bheemsingh-cmd/Flip-watch.git
+git clone https://github.com/bajrangteam/Flip-watch.git
 cd Flip-watch
 
 # any static server works
@@ -176,7 +176,7 @@ Flip Watch targets current Chrome, Edge, Safari and Firefox. Because pdf.js v6 r
 
 ## 🤝 Contributing
 
-Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and feature ideas are best raised as [issues](https://github.com/542bheemsingh-cmd/Flip-watch/issues).
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and feature ideas are best raised as [issues](https://github.com/bajrangteam/Flip-watch/issues).
 
 ---
 

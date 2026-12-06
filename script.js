@@ -5411,7 +5411,7 @@ function renderQrCode() {
   utilityBody.innerHTML = `
     <div class="util-field">
       <label for="qr-text">Text or link</label>
-      <textarea id="qr-text" class="util-textarea" data-qr-text placeholder="https://example.com">https://542bheemsingh-cmd.github.io/Flip-watch/</textarea>
+      <textarea id="qr-text" class="util-textarea" data-qr-text placeholder="https://example.com">https://bajrangteam.github.io/Flip-watch/</textarea>
     </div>
     <div class="util-actions" data-qr-presets>
       <button class="util-btn" data-qr-preset="url">Link</button>

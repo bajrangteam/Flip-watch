@@ -5,7 +5,7 @@ Thanks for taking the time to help! This project is deliberately simple: plain H
 ## Getting started
 
 ```bash
-git clone https://github.com/542bheemsingh-cmd/Flip-watch.git
+git clone https://github.com/bajrangteam/Flip-watch.git
 cd Flip-watch
 python3 -m http.server 8000
 # open http://localhost:8000
