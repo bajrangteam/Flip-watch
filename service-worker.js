@@ -7,7 +7,7 @@
  *    network, falling back to a query-insensitive cache hit when offline.
  *  - Cross-origin requests (e.g. Unsplash) are left to the network.
  */
-const CACHE = "flip-watch-v9";
+const CACHE = "flip-watch-v10";
 
 const CORE = [
   "./",
@@ -22,6 +22,7 @@ const CORE = [
   "./icon-512.png",
   "./icon-maskable-512.png",
   "./apple-touch-icon.png",
+  "./googleb644b76877ab833c.html",
   // OpenMoji outline artwork used behind each tool card (CC BY-SA 4.0)
   "./assets/art/calculator.svg",
   "./assets/art/calendar.svg",
