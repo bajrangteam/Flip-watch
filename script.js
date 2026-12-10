@@ -279,8 +279,10 @@ attachCardTilt();
   let px = 0;
   let py = 0;
 
+  const isPhone = () => window.matchMedia("(max-width: 760px)").matches;
+
   window.addEventListener("pointermove", (event) => {
-    if (settings.motion === "off") return;
+    if (settings.motion === "off" || isPhone()) return;
     px = (event.clientX / window.innerWidth - 0.5) * 2;
     py = (event.clientY / window.innerHeight - 0.5) * 2;
     if (tiltFrame) return;
@@ -300,7 +302,10 @@ attachCardTilt();
   let scrollFrame = 0;
   const parallax = () => {
     scrollFrame = 0;
-    if (settings.motion === "off") return;
+    if (settings.motion === "off" || isPhone()) {
+      for (const card of cards) card.style.removeProperty("--z");
+      return;
+    }
     const mid = window.innerHeight / 2;
     for (const card of cards) {
       const rect = card.getBoundingClientRect();

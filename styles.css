@@ -6765,3 +6765,68 @@ html[data-theme] .utility-panel > * {
   position: relative;
   z-index: 1;
 }
+
+/* ---------------------------------------------- phones: flat, no overlap
+   The 3D deck needs width to read; on a phone the perspective just made cards
+   grow into each other. Drop the depth entirely below 760px. */
+@media (max-width: 760px) {
+  html[data-theme] .tool-grid {
+    perspective: none;
+    transform: none !important;
+    transform-style: flat;
+    padding: 0;
+    gap: 14px;
+  }
+
+  html[data-theme] .tool-card {
+    transform: none !important;
+    transform-style: flat;
+    will-change: auto;
+  }
+
+  html[data-theme] .tool-card .tool-art {
+    width: 68px;
+    height: 68px;
+    right: -8px;
+    bottom: -10px;
+  }
+
+  /* one clean row of controls, evenly spaced */
+  html[data-theme] .screen-fit-button,
+  html[data-theme] .sound-toggle,
+  html[data-theme] .theme-toggle,
+  html[data-theme] .customise-toggle,
+  html[data-theme] .about-button,
+  html[data-theme] .install-button {
+    position: fixed;
+    top: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+
+  html[data-theme] .screen-fit-button { right: 12px; }
+  html[data-theme] .sound-toggle { right: 54px; }
+  html[data-theme] .theme-toggle { right: 96px; }
+  html[data-theme] .customise-toggle { right: 138px; }
+  html[data-theme] .about-button { right: 180px; }
+  html[data-theme] .install-button { right: 222px; }
+
+  html[data-theme] .dashboard-header { padding-top: 58px; }
+}
+
+@media (max-width: 380px) {
+  html[data-theme] .screen-fit-button { right: 10px; }
+  html[data-theme] .sound-toggle { right: 48px; }
+  html[data-theme] .theme-toggle { right: 86px; }
+  html[data-theme] .customise-toggle { right: 124px; }
+  html[data-theme] .about-button { right: 162px; }
+  html[data-theme] .install-button { right: 200px; }
+  html[data-theme] .screen-fit-button,
+  html[data-theme] .sound-toggle,
+  html[data-theme] .theme-toggle,
+  html[data-theme] .customise-toggle,
+  html[data-theme] .about-button,
+  html[data-theme] .install-button { width: 32px; height: 32px; }
+}
