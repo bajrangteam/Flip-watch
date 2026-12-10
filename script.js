@@ -257,7 +257,8 @@ const TILT_MAX = 6;
 let tiltFrame = 0;
 
 function attachCardTilt() {
-  if (prefersReducedMotion || window.matchMedia("(hover: none)").matches) return;
+  // The editorial template is deliberately still: no tilt, no spotlight.
+  if (true || prefersReducedMotion || window.matchMedia("(hover: none)").matches) return;
   toolCards.forEach((card) => {
     card.addEventListener("pointermove", (event) => {
       if (tiltFrame) return;
@@ -381,8 +382,8 @@ function updateThemeToggle(pref, resolved) {
   themeToggle.querySelector("span").textContent = pref === "system" ? "◐" : resolved === "light" ? "☀" : "☾";
 }
 
-function applyTheme(pref = "system", persist = true) {
-  const nextPref = ["light", "dark", "system"].includes(pref) ? pref : "system";
+function applyTheme(pref = "dark", persist = true) {
+  const nextPref = ["light", "dark", "system"].includes(pref) ? pref : "dark";
   const resolved = resolveTheme(nextPref);
   document.documentElement.dataset.theme = resolved;
   // The floating toggles read a near-black glyph on a near-black pill in dark
@@ -2500,7 +2501,7 @@ renderStopwatch(true);
 renderCalculatorHistory();
 updateCalculatorMemoryStatus();
 updateSoundToggle();
-applyTheme(document.documentElement.dataset.themePref || "system", false);
+applyTheme(document.documentElement.dataset.themePref || "dark", false);
 try {
   const storedHourFormat = localStorage.getItem(hourFormatStorageKey);
   if (storedHourFormat === "12" || storedHourFormat === "24") hourFormat = storedHourFormat;

@@ -66,7 +66,7 @@
     <script>
       (function () {
         try {
-          var stored = localStorage.getItem("flip-watch-color-theme") || "system";
+          var stored = localStorage.getItem("flip-watch-color-theme") || "dark";
           var prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
           var theme = stored === "system" ? (prefersLight ? "light" : "dark") : stored;
           if (theme !== "light" && theme !== "dark") theme = "dark";
@@ -83,7 +83,7 @@
     <link rel="manifest" href="manifest.json" />
     <meta name="theme-color" content="#0a0b16" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=premium-60" />
+    <link rel="stylesheet" href="styles.css?v=editorial-6" />
   </head>
   <body>
     <a class="skip-link" href="#dashboard">Skip to tools</a>
@@ -141,28 +141,25 @@
       <section class="dashboard" id="dashboard" data-dashboard aria-label="Tools dashboard">
         <div class="dashboard-header">
           <div>
-            <p class="dashboard-kicker"><span>Fig 01</span> Flip Watch</p>
-            <h1>Useful Tools</h1>
-          <p class="dashboard-sub">40 tools that work offline — nothing you type or open leaves this device.</p>
+            <p class="dashboard-kicker">Vol. 02 &middot; Forty Tools &middot; Offline Edition</p>
+            <h1>Flip Watch</h1>
+            <p class="dashboard-sub">A working collection of everyday instruments &mdash; timers, calculators, a PDF press and a typing desk. Typeset to be read, built to run without a network, and kept entirely on your own machine.</p>
           </div>
           <span class="dashboard-badge" data-badge-count>40 Tools</span>
         </div>
 
-        <div class="bento" aria-label="Why Flip Watch">
+        <div class="bento" aria-label="About this edition">
           <article class="bento-tile">
-            <span class="bento-art" style="--art: url('assets/art/clock.svg')" aria-hidden="true"></span>
-            <h3>Works offline</h3>
-            <p>Install once. Every tool keeps working with no network at all.</p>
+            <h3>Offline</h3>
+            <p>Install once; every instrument keeps working with no network at all.</p>
           </article>
           <article class="bento-tile">
-            <span class="bento-art" style="--art: url('assets/art/protectpdf.svg')" aria-hidden="true"></span>
-            <h3>Private by design</h3>
-            <p>Files and text are processed in your browser. Nothing is uploaded.</p>
+            <h3>Private</h3>
+            <p>Files and text are handled in your browser. Nothing is uploaded.</p>
           </article>
           <article class="bento-tile">
-            <span class="bento-art" style="--art: url('assets/art/stopwatch.svg')" aria-hidden="true"></span>
-            <h3>Opens instantly</h3>
-            <p>No build step, no framework, no account. One page, 40 tools.</p>
+            <h3>Immediate</h3>
+            <p>No account, no build step, no framework. One page, forty tools.</p>
           </article>
         </div>
 
@@ -947,6 +944,6 @@
     </main>
 
     <script src="vendor/qrcode.js"></script>
-    <script src="script.js?v=premium-93"></script>
+    <script src="script.js?v=editorial-2"></script>
   </body>
 </html>
