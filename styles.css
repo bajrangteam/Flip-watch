@@ -6655,3 +6655,113 @@ html[data-theme] .screen-fit-button {
   background: color-mix(in srgb, var(--wb-bg) 82%, var(--wb-surface-2));
   box-shadow: 0 10px 26px -18px var(--wb-shadow);
 }
+
+/* tool pages: match the deck's width and keep the hero artwork inside */
+html[data-theme] .utility-panel {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 34px) 40px;
+  overflow: visible;
+}
+
+html[data-theme] .util-art {
+  top: 8px;
+  right: clamp(16px, 3vw, 34px);
+  width: clamp(120px, 22vw, 220px);
+  height: clamp(120px, 22vw, 220px);
+  opacity: 0.07;
+}
+
+html[data-theme] .utility-heading {
+  position: relative;
+  padding-right: clamp(130px, 24vw, 240px);
+}
+
+html[data-theme] .utility-heading .utility-actions,
+html[data-theme] .utility-heading [data-copy-link] {
+  padding-right: 0;
+}
+
+@media (max-width: 640px) {
+  html[data-theme] .utility-heading { padding-right: 0; }
+  html[data-theme] .util-art { width: 120px; height: 120px; top: 0; opacity: 0.05; }
+}
+
+/* tool pages were still the old 880px bordered card: drop the box, use the
+   full workbench width, and keep the decorative art behind the content */
+html[data-theme] .utility-panel,
+html[data-theme] .watch-panel {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 34px) 44px;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  overflow: visible;
+}
+
+html[data-theme] .utility-panel:focus,
+html[data-theme] .utility-panel:focus-visible {
+  outline: none;
+}
+
+html[data-theme] .util-art {
+  position: absolute;
+  top: 0;
+  right: clamp(16px, 3vw, 34px);
+  width: clamp(120px, 20vw, 210px);
+  height: clamp(120px, 20vw, 210px);
+  z-index: 0;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+html[data-theme] .utility-panel > *:not(.util-art) {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme] .utility-heading {
+  padding-right: clamp(140px, 22vw, 230px);
+}
+
+@media (max-width: 640px) {
+  html[data-theme] .utility-heading { padding-right: 0; }
+  html[data-theme] .util-art { width: 110px; height: 110px; opacity: 0.05; }
+}
+
+/* keep the decorative art behind every control, especially the copy button */
+html[data-theme] .util-art { z-index: 0; }
+
+html[data-theme] .utility-heading,
+html[data-theme] .utility-actions,
+html[data-theme] .util-actions,
+html[data-theme] .util-field {
+  position: relative;
+  z-index: 4;
+}
+
+html[data-theme] [data-copy-link],
+html[data-theme] .copy-link {
+  position: relative;
+  z-index: 6;
+  background: var(--wb-surface-2);
+}
+
+/* the hero artwork kept colliding with the copy button, and it was the only
+   thing that could poke outside the page: drop it on tool pages */
+html[data-theme] .util-art {
+  display: none;
+}
+
+html[data-theme] .utility-heading {
+  padding-right: 0;
+}
+
+html[data-theme] .utility-panel > * {
+  position: relative;
+  z-index: 1;
+}
