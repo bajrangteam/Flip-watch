@@ -188,6 +188,8 @@ Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Bug report
 
 ---
 
+- **Artwork** — the outline illustrations behind every tool card come from [OpenMoji](https://openmoji.org/), the open-source emoji project by HfG Schwäbisch Gmünd, licensed **CC BY-SA 4.0**. They are bundled locally in `assets/art/` and tinted per card with CSS masks, so the app stays fully offline.
+
 ## 📄 License
 
 No license file has been added to this repository yet, so the code remains © the author with all rights reserved. If you would like others to reuse it, adding an [MIT](https://choosealicense.com/licenses/mit/) license is a common choice.

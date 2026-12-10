@@ -7,7 +7,7 @@
  *    network, falling back to a query-insensitive cache hit when offline.
  *  - Cross-origin requests (e.g. Unsplash) are left to the network.
  */
-const CACHE = "flip-watch-v8";
+const CACHE = "flip-watch-v9";
 
 const CORE = [
   "./",
@@ -22,6 +22,45 @@ const CORE = [
   "./icon-512.png",
   "./icon-maskable-512.png",
   "./apple-touch-icon.png",
+  // OpenMoji outline artwork used behind each tool card (CC BY-SA 4.0)
+  "./assets/art/calculator.svg",
+  "./assets/art/calendar.svg",
+  "./assets/art/clock.svg",
+  "./assets/art/colour.svg",
+  "./assets/art/compresspdf.svg",
+  "./assets/art/convert.svg",
+  "./assets/art/crop.svg",
+  "./assets/art/datecalc.svg",
+  "./assets/art/emi.svg",
+  "./assets/art/findreplace.svg",
+  "./assets/art/fuel.svg",
+  "./assets/art/gst.svg",
+  "./assets/art/hash.svg",
+  "./assets/art/html2pdf.svg",
+  "./assets/art/img2pdf.svg",
+  "./assets/art/imgcompress.svg",
+  "./assets/art/json.svg",
+  "./assets/art/mergepdf.svg",
+  "./assets/art/organisepdf.svg",
+  "./assets/art/password.svg",
+  "./assets/art/pdf2img.svg",
+  "./assets/art/pdfreader.svg",
+  "./assets/art/pickcolour.svg",
+  "./assets/art/prime.svg",
+  "./assets/art/protectpdf.svg",
+  "./assets/art/pwstrength.svg",
+  "./assets/art/qr.svg",
+  "./assets/art/random.svg",
+  "./assets/art/repeat.svg",
+  "./assets/art/splitpdf.svg",
+  "./assets/art/statistics.svg",
+  "./assets/art/stopwatch.svg",
+  "./assets/art/timer.svg",
+  "./assets/art/todo.svg",
+  "./assets/art/typing.svg",
+  "./assets/art/unit.svg",
+  "./assets/art/watermark.svg",
+  "./assets/art/wordcount.svg",
 ];
 
 self.addEventListener("install", (event) => {

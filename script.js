@@ -173,10 +173,37 @@ function applyRandomDashboardTheme() {
   }
 }
 
+// Tool -> OpenMoji artwork (assets/art). A few tools share an icon on purpose.
+const TOOL_ART = {
+  pdf: "pdfreader",
+  converter: "unit",
+  equation: "calculator",
+  base64: "hash",
+  color: "colour",
+  textpad: "repeat",
+  imgresize: "crop",
+  imgconvert: "convert",
+  imgcrop: "crop",
+  imgcolour: "pickcolour",
+  qrcode: "qr",
+  stats: "statistics",
+};
+
+const toolArtFor = (kind) => `url("assets/art/${TOOL_ART[kind] || kind}.svg")`;
+const TOOL_ART_INDEX = {};
+
 toolCards.forEach((card, index) => {
   card.style.setProperty("--card-index", index);
   // Golden-angle spread so neighbouring cards never share a hue.
   card.style.setProperty("--tool-hue", String(Math.round((index * 137.508) % 360)));
+  card.style.setProperty("--tool-art", toolArtFor(card.dataset.openTool || ""));
+  TOOL_ART_INDEX[card.dataset.openTool] = Math.round((index * 137.508) % 360);
+  if (!card.querySelector(".tool-art")) {
+    const art = document.createElement("span");
+    art.className = "tool-art";
+    art.setAttribute("aria-hidden", "true");
+    card.prepend(art);
+  }
 });
 
 function handleMotionPreferenceChange(event) {
@@ -2479,7 +2506,11 @@ const utilityMeta = {
   protectpdf: { kicker: "Files", title: "Protect & Unlock PDF", sub: "Encrypt a PDF with a password, or unlock one you own." },
   html2pdf: { kicker: "Files", title: "HTML to PDF", sub: "Turn pasted HTML into a print-ready PDF." },
   watermark: { kicker: "Files", title: "PDF Watermark", sub: "Stamp a watermark on a PDF, or erase one you own." },
-  typing: { kicker: "Practice", title: "Typing Test", sub: "Live WPM, accuracy, consistency and a speed graph." },
+  typing: { kicker: "Skill", title: "Typing Test", sub: "Live WPM, accuracy, consistency and a speed graph." },
+  compresspdf: { kicker: "Files", title: "Compress PDF", sub: "Shrink a PDF by re-encoding its pages, and see how much you saved." },
+  mergepdf: { kicker: "Files", title: "Merge PDF", sub: "Join several PDFs into one, in the order you choose." },
+  splitpdf: { kicker: "Files", title: "Split PDF", sub: "Cut a PDF into parts and download them as a ZIP." },
+  organisepdf: { kicker: "Files", title: "Organise PDF", sub: "Reorder or drop pages, then build a new PDF." },
 };
 
 const UTIL_KEYS = {
@@ -2491,6 +2522,11 @@ const UTIL_KEYS = {
 };
 
 function openUtility(kind) {
+  if (utilityPanel) {
+    utilityPanel.style.setProperty("--tool-art", toolArtFor(kind));
+    const hue = TOOL_ART_INDEX[kind];
+    if (hue !== undefined) utilityPanel.style.setProperty("--panel-hue", String(hue));
+  }
   if (!utilityPanel) return;
   dashboard.hidden = true;
   toolPanel.hidden = true;

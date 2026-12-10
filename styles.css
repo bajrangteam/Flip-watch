@@ -36,6 +36,8 @@ body {
 body {
   margin: 0;
   background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.055) 1px, transparent 0) 0 0 / 26px 26px,
+    radial-gradient(circle at 1px 1px, rgba(124, 92, 255, 0.05) 1px, transparent 0) 13px 13px / 26px 26px,
     linear-gradient(118deg, rgba(22, 52, 47, 0.42), transparent 34%, rgba(31, 27, 60, 0.3) 78%, transparent),
     linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 34%),
     linear-gradient(145deg, rgb(8, 18, 15), var(--bg) 48%, var(--bg-blue) 80%, rgb(6, 16, 13));
@@ -5473,3 +5475,78 @@ html[data-theme] .ty-word {
   max-width: 100%;
 }
 html[data-theme] .ty-space { display: inline; white-space: pre; }
+
+/* ---------------------------------------------------- OpenMoji artwork */
+html[data-theme] .tool-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+html[data-theme] .tool-card .tool-art {
+  position: absolute;
+  right: -20px;
+  bottom: -24px;
+  width: 128px;
+  height: 128px;
+  background: hsl(var(--tool-hue, 265) 90% 62% / 0.22);
+  -webkit-mask: var(--tool-art) center / contain no-repeat;
+  mask: var(--tool-art) center / contain no-repeat;
+  transform: rotate(-10deg);
+  transition: transform 550ms cubic-bezier(0.2, 0.8, 0.2, 1), background 350ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-theme] .tool-card > *:not(.tool-art) {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme] .tool-card:hover .tool-art,
+html[data-theme] .tool-card:focus-visible .tool-art {
+  transform: rotate(0deg) scale(1.14);
+  background: hsl(var(--tool-hue, 265) 92% 64% / 0.36);
+}
+
+/* tool page hero artwork */
+html[data-theme] .utility-panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+html[data-theme] .util-art {
+  position: absolute;
+  top: -34px;
+  right: -26px;
+  width: 280px;
+  height: 280px;
+  background: hsl(var(--panel-hue, 265) 90% 62% / 0.11);
+  -webkit-mask: var(--tool-art) center / contain no-repeat;
+  mask: var(--tool-art) center / contain no-repeat;
+  transform: rotate(-8deg);
+  pointer-events: none;
+  z-index: 0;
+  animation: util-art-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+html[data-theme] .utility-panel > *:not(.util-art) {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes util-art-in {
+  from { opacity: 0; transform: rotate(-14deg) scale(0.9); }
+  to { opacity: 1; transform: rotate(-8deg) scale(1); }
+}
+
+@media (max-width: 620px) {
+  html[data-theme] .util-art { width: 190px; height: 190px; top: -22px; right: -18px; }
+  html[data-theme] .tool-card .tool-art { width: 104px; height: 104px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .util-art { animation: none; }
+  html[data-theme] .tool-card .tool-art { transition: none; }
+}
