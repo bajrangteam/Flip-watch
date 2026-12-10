@@ -204,9 +204,35 @@ toolCards.forEach((card, index) => {
     art.setAttribute("aria-hidden", "true");
     card.prepend(art);
   }
+  if (!card.querySelector(".tool-glow")) {
+    const glow = document.createElement("span");
+    glow.className = "tool-glow";
+    glow.setAttribute("aria-hidden", "true");
+    card.prepend(glow);
+  }
 });
 
 attachCardTilt();
+
+// Thin reading-progress bar across the top of the page.
+(function attachScrollProgress() {
+  const bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.append(bar);
+  let frame = 0;
+  const paint = () => {
+    frame = 0;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+    bar.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
+    bar.classList.toggle("is-visible", window.scrollY > 120);
+  };
+  window.addEventListener("scroll", () => {
+    if (!frame) frame = window.requestAnimationFrame(paint);
+  }, { passive: true });
+  paint();
+})();
 
 // Subtle pointer tilt on the cards. Transform only, rAF-throttled, and off for
 // touch devices and anyone who asked for reduced motion.
@@ -223,6 +249,8 @@ function attachCardTilt() {
         const rect = card.getBoundingClientRect();
         const px = (event.clientX - rect.left) / rect.width - 0.5;
         const py = (event.clientY - rect.top) / rect.height - 0.5;
+        card.style.setProperty("--mx", `${((px + 0.5) * 100).toFixed(1)}%`);
+        card.style.setProperty("--my", `${((py + 0.5) * 100).toFixed(1)}%`);
         card.style.transform = `perspective(700px) rotateX(${(-py * TILT_MAX).toFixed(2)}deg) rotateY(${(px * TILT_MAX).toFixed(2)}deg) translateY(-2px)`;
       });
     });

@@ -5661,3 +5661,118 @@ html[data-theme="light"] body {
   --aurora-3: 0.05;
   --hero-glow: 0.12;
 }
+
+/* ------------------------------------------- visual pass 2 */
+/* pointer spotlight on each card */
+html[data-theme] .tool-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    hsl(var(--tool-hue, 265) 92% 68% / 0.16),
+    transparent 62%
+  );
+}
+
+html[data-theme] .tool-card:hover .tool-glow,
+html[data-theme] .tool-card:focus-visible .tool-glow {
+  opacity: 1;
+}
+
+/* icon tiles lift slightly on hover */
+html[data-theme] .tool-card:hover .tool-icon {
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* category tag takes its category colour */
+html[data-theme] .tool-card {
+  --tag-hue: 265;
+}
+
+html[data-theme] .tool-tag {
+  border-color: hsl(var(--tag-hue) 70% 60% / 0.34);
+  background: hsl(var(--tag-hue) 70% 55% / 0.14);
+  color: hsl(var(--tag-hue) 75% 72%);
+}
+
+html[data-theme="light"] .tool-tag {
+  color: hsl(var(--tag-hue) 65% 38%);
+}
+
+html[data-theme] .tool-card[data-category="Time"] { --tag-hue: 200; }
+html[data-theme] .tool-card[data-category="Dates"] { --tag-hue: 45; }
+html[data-theme] .tool-card[data-category="Maths"] { --tag-hue: 160; }
+html[data-theme] .tool-card[data-category="Money"] { --tag-hue: 130; }
+html[data-theme] .tool-card[data-category="Text"] { --tag-hue: 300; }
+html[data-theme] .tool-card[data-category="Images"] { --tag-hue: 330; }
+html[data-theme] .tool-card[data-category="Developer"] { --tag-hue: 190; }
+html[data-theme] .tool-card[data-category="Security"] { --tag-hue: 12; }
+html[data-theme] .tool-card[data-category="Productivity"] { --tag-hue: 240; }
+html[data-theme] .tool-card[data-category="Skill"] { --tag-hue: 280; }
+html[data-theme] .tool-card[data-category="Fun"] { --tag-hue: 350; }
+html[data-theme] .tool-card[data-category="Files"] { --tag-hue: 220; }
+
+/* scroll progress bar */
+html[data-theme] .scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 90;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: opacity 250ms ease;
+  background: linear-gradient(90deg, hsl(265 90% 62%), hsl(190 90% 58%), hsl(325 85% 62%));
+  pointer-events: none;
+}
+
+html[data-theme] .scroll-progress.is-visible { opacity: 1; }
+
+/* keyboard focus ring everywhere */
+html[data-theme] :focus-visible {
+  outline: 2px solid hsl(265 90% 66% / 0.9);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* footer */
+html[data-theme] .app-footer {
+  position: relative;
+  padding-top: 18px;
+}
+
+html[data-theme] .app-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(265 80% 65% / 0.35), transparent);
+}
+
+/* phones with a notch / home bar */
+@supports (padding: max(0px)) {
+  html[data-theme] .app-shell {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+  html[data-theme] .app-footer {
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .tool-glow,
+  html[data-theme] .tool-card .tool-icon,
+  html[data-theme] .scroll-progress {
+    transition: none;
+  }
+}
