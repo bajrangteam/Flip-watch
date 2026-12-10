@@ -214,6 +214,22 @@ toolCards.forEach((card, index) => {
 
 attachCardTilt();
 
+// Count the tool badge up on load (a small nod to Stripe's live counters).
+(function countBadge() {
+  const badge = document.querySelector("[data-badge-count]");
+  if (!badge || prefersReducedMotion) return;
+  const total = document.querySelectorAll("[data-open-tool]").length;
+  if (!total) return;
+  const label = badge.textContent.replace(/^\d+/, "").trim() || "Tools";
+  let n = 0;
+  const step = Math.max(1, Math.round(total / 24));
+  const timer = window.setInterval(() => {
+    n = Math.min(total, n + step);
+    badge.textContent = `${n} ${label}`;
+    if (n >= total) window.clearInterval(timer);
+  }, 28);
+})();
+
 // Thin reading-progress bar across the top of the page.
 (function attachScrollProgress() {
   const bar = document.createElement("div");
@@ -227,6 +243,7 @@ attachCardTilt();
     const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
     bar.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
     bar.classList.toggle("is-visible", window.scrollY > 120);
+    document.body.classList.toggle("is-scrolled", window.scrollY > 24);
   };
   window.addEventListener("scroll", () => {
     if (!frame) frame = window.requestAnimationFrame(paint);
@@ -368,6 +385,18 @@ function applyTheme(pref = "system", persist = true) {
   const nextPref = ["light", "dark", "system"].includes(pref) ? pref : "system";
   const resolved = resolveTheme(nextPref);
   document.documentElement.dataset.theme = resolved;
+  // The floating toggles read a near-black glyph on a near-black pill in dark
+  // mode, so set the ink explicitly rather than fighting specificity.
+  const toggleInk = resolved === "dark" ? "#e9ecfb" : "#14162b";
+  document.querySelectorAll(".theme-toggle, .sound-toggle, [class*='-toggle']").forEach((el) => {
+    el.style.setProperty("color", toggleInk, "important");
+    // The glyph lives in a span, so colour that too: a stylesheet rule on the
+    // button was winning over the inherited value.
+    el.querySelectorAll("span, svg").forEach((glyph) => {
+      glyph.style.setProperty("color", toggleInk, "important");
+      glyph.style.setProperty("fill", "currentColor", "important");
+    });
+  });
   document.documentElement.dataset.themePref = nextPref;
   updateThemeToggle(nextPref, resolved);
   document
