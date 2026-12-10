@@ -286,7 +286,9 @@ attachCardTilt();
     if (tiltFrame) return;
     tiltFrame = window.requestAnimationFrame(() => {
       tiltFrame = 0;
-      const strength = settings.motion === "soft" ? 1.4 : 3.2;
+      // Keep the swing small: a wide rotation projects the deck's corners
+      // outside the viewport and clips the outer columns.
+      const strength = settings.motion === "soft" ? 0.5 : 1.1;
       grid.style.setProperty("--deck-rx", `${(-py * strength).toFixed(2)}deg`);
       grid.style.setProperty("--deck-ry", `${(px * strength).toFixed(2)}deg`);
       grid.style.transform = `rotateX(${(-py * strength).toFixed(2)}deg) rotateY(${(px * strength).toFixed(2)}deg)`;

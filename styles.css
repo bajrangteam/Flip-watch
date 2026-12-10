@@ -6625,3 +6625,33 @@ html[data-theme] .dashboard-badge {
 @media (max-width: 560px) {
   html[data-theme] .customise-toggle { right: 200px; }
 }
+
+/* the deck's rotation pushed its corners outside the viewport, so the outer
+   columns were clipped. Keep the depth, drop the wide swing. */
+html[data-theme] .tool-grid {
+  padding: 0 clamp(10px, 2.4vw, 28px);
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+}
+
+html[data-theme] .tool-card {
+  transform-origin: 50% 50%;
+}
+
+html[data-theme] body {
+  overflow-x: clip;
+}
+
+html[data-theme] .dashboard,
+html[data-theme] .app-shell {
+  overflow: visible;
+}
+
+/* floating controls need their own surface so cards do not read through them */
+html[data-theme] .customise-toggle,
+html[data-theme] .theme-toggle,
+html[data-theme] .sound-toggle,
+html[data-theme] .screen-fit-button {
+  background: color-mix(in srgb, var(--wb-bg) 82%, var(--wb-surface-2));
+  box-shadow: 0 10px 26px -18px var(--wb-shadow);
+}
