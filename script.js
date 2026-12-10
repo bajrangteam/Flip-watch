@@ -386,23 +386,13 @@ function applyTheme(pref = "dark", persist = true) {
   const nextPref = ["light", "dark", "system"].includes(pref) ? pref : "dark";
   const resolved = resolveTheme(nextPref);
   document.documentElement.dataset.theme = resolved;
-  // The floating toggles read a near-black glyph on a near-black pill in dark
-  // mode, so set the ink explicitly rather than fighting specificity.
-  const toggleInk = resolved === "dark" ? "#e9ecfb" : "#14162b";
-  document.querySelectorAll(".theme-toggle, .sound-toggle, [class*='-toggle']").forEach((el) => {
-    el.style.setProperty("color", toggleInk, "important");
-    // The glyph lives in a span, so colour that too: a stylesheet rule on the
-    // button was winning over the inherited value.
-    el.querySelectorAll("span, svg").forEach((glyph) => {
-      glyph.style.setProperty("color", toggleInk, "important");
-      glyph.style.setProperty("fill", "currentColor", "important");
-    });
-  });
+  // Toggle glyph ink is handled in CSS per theme (see the brutalist block),
+  // so no inline colour can fight it.
   document.documentElement.dataset.themePref = nextPref;
   updateThemeToggle(nextPref, resolved);
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", resolved === "light" ? "#f6f7ff" : "#0a0b16");
+    ?.setAttribute("content", resolved === "light" ? "#efe9dc" : "#101010");
   if (persist) {
     try {
       localStorage.setItem(themeStorageKey, nextPref);
