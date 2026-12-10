@@ -6830,3 +6830,82 @@ html[data-theme] .utility-panel > * {
   html[data-theme] .about-button,
   html[data-theme] .install-button { width: 32px; height: 32px; }
 }
+
+/* ---------------------------------------- workbench card for the clock tools
+   My earlier override stripped the radius and border from .watch-panel, which
+   left the stopwatch sitting on a bare rectangle. Give those panels a proper
+   glass card again, with room for the Dashboard button inside it. */
+html[data-theme] .watch-panel,
+html[data-theme] .tool-panel,
+html[data-theme] .calculator-panel,
+html[data-theme] .equation-panel {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(20px, 3.4vw, 40px);
+  border: 1px solid var(--wb-line-2);
+  border-radius: 26px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 46%),
+    var(--wb-surface);
+  box-shadow:
+    0 40px 90px -60px var(--wb-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(20px) saturate(135%);
+  overflow: hidden;
+}
+
+html[data-theme="light"] .watch-panel,
+html[data-theme="light"] .tool-panel,
+html[data-theme="light"] .calculator-panel,
+html[data-theme="light"] .equation-panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.6)),
+    var(--wb-surface-2);
+}
+
+/* the back button belongs inside the card, not straddling its edge */
+html[data-theme] .back-button {
+  justify-self: start;
+  position: static;
+  margin: 0 0 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--wb-line-2);
+  border-radius: 11px;
+  background: var(--wb-surface-2);
+  color: var(--wb-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: none;
+  z-index: 3;
+}
+
+html[data-theme] .back-button:hover {
+  border-color: var(--wb-accent);
+  color: var(--wb-accent);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 760px) {
+  html[data-theme] .watch-panel,
+  html[data-theme] .tool-panel,
+  html[data-theme] .calculator-panel,
+  html[data-theme] .equation-panel {
+    border-radius: 20px;
+    padding: 18px 14px 26px;
+  }
+  html[data-theme] .back-button { margin-bottom: 4px; }
+}
+
+/* the panel is focused programmatically when a tool opens, which drew a big
+   blue ring around the whole card */
+html[data-theme] .watch-panel:focus,
+html[data-theme] .watch-panel:focus-visible,
+html[data-theme] .tool-panel:focus,
+html[data-theme] .tool-panel:focus-visible,
+html[data-theme] .calculator-panel:focus,
+html[data-theme] .calculator-panel:focus-visible,
+html[data-theme] .equation-panel:focus,
+html[data-theme] .equation-panel:focus-visible {
+  outline: none;
+}
