@@ -214,6 +214,108 @@ toolCards.forEach((card, index) => {
 
 attachCardTilt();
 
+/* ------------------------------------------------- workbench 3D layer */
+(function workbench() {
+  const root = document.documentElement;
+  const KEY = "flip-watch-workbench";
+  const defaults = { accent: "blue", motion: "full", density: "comfortable", bg: "mesh" };
+  let settings = defaults;
+  try {
+    settings = { ...defaults, ...(JSON.parse(localStorage.getItem(KEY) || "{}") || {}) };
+  } catch (error) { settings = defaults; }
+
+  const apply = () => {
+    root.dataset.wbAccent = settings.accent;
+    root.dataset.wbMotion = settings.motion;
+    root.dataset.wbDensity = settings.density;
+    root.dataset.wbBg = settings.bg;
+    try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch (error) { /* private mode */ }
+  };
+  apply();
+
+  // --- customiser panel ---
+  const panel = document.querySelector("[data-wb-panel]");
+  const trigger = document.querySelector("[data-customise-toggle]");
+  if (panel && trigger) {
+    const syncPressed = () => {
+      panel.querySelectorAll("[data-wb-accent]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.wbAccent === settings.accent)));
+      panel.querySelectorAll("[data-wb-motion]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.wbMotion === settings.motion)));
+      panel.querySelectorAll("[data-wb-density]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.wbDensity === settings.density)));
+      panel.querySelectorAll("[data-wb-bg]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.wbBg === settings.bg)));
+    };
+    syncPressed();
+
+    trigger.addEventListener("click", () => {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      trigger.setAttribute("aria-expanded", String(open));
+      trigger.setAttribute("aria-pressed", String(open));
+    });
+
+    panel.addEventListener("click", (event) => {
+      const btn = event.target.closest("button[data-wb-accent], button[data-wb-motion], button[data-wb-density], button[data-wb-bg]");
+      if (!btn) return;
+      if (btn.dataset.wbAccent) settings.accent = btn.dataset.wbAccent;
+      if (btn.dataset.wbMotion) settings.motion = btn.dataset.wbMotion;
+      if (btn.dataset.wbDensity) settings.density = btn.dataset.wbDensity;
+      if (btn.dataset.wbBg) settings.bg = btn.dataset.wbBg;
+      apply();
+      syncPressed();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !panel.hidden) {
+        panel.hidden = true;
+        trigger.setAttribute("aria-expanded", "false");
+        trigger.setAttribute("aria-pressed", "false");
+      }
+    });
+  }
+
+  // --- pointer tilt on the whole deck ---
+  const grid = document.querySelector(".tool-grid");
+  if (!grid || prefersReducedMotion) return;
+  let tiltFrame = 0;
+  let px = 0;
+  let py = 0;
+
+  window.addEventListener("pointermove", (event) => {
+    if (settings.motion === "off") return;
+    px = (event.clientX / window.innerWidth - 0.5) * 2;
+    py = (event.clientY / window.innerHeight - 0.5) * 2;
+    if (tiltFrame) return;
+    tiltFrame = window.requestAnimationFrame(() => {
+      tiltFrame = 0;
+      const strength = settings.motion === "soft" ? 1.4 : 3.2;
+      grid.style.setProperty("--deck-rx", `${(-py * strength).toFixed(2)}deg`);
+      grid.style.setProperty("--deck-ry", `${(px * strength).toFixed(2)}deg`);
+      grid.style.transform = `rotateX(${(-py * strength).toFixed(2)}deg) rotateY(${(px * strength).toFixed(2)}deg)`;
+    });
+  }, { passive: true });
+
+  // --- scroll parallax: cards near the middle sit forward ---
+  const cards = Array.from(document.querySelectorAll("[data-open-tool]"));
+  let scrollFrame = 0;
+  const parallax = () => {
+    scrollFrame = 0;
+    if (settings.motion === "off") return;
+    const mid = window.innerHeight / 2;
+    for (const card of cards) {
+      const rect = card.getBoundingClientRect();
+      if (rect.bottom < -200 || rect.top > window.innerHeight + 200) continue;
+      const centre = rect.top + rect.height / 2;
+      const d = Math.min(1, Math.abs(centre - mid) / mid);
+      const z = Math.round((1 - d) * (settings.motion === "soft" ? 26 : 56));
+      card.style.setProperty("--z", `${z}px`);
+    }
+  };
+  window.addEventListener("scroll", () => {
+    if (!scrollFrame) scrollFrame = window.requestAnimationFrame(parallax);
+  }, { passive: true });
+  window.addEventListener("resize", parallax);
+  parallax();
+})();
+
 // Count the tool badge up on load (a small nod to Stripe's live counters).
 (function countBadge() {
   const badge = document.querySelector("[data-badge-count]");
