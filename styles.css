@@ -6480,3 +6480,108 @@ html[data-theme="dark"] [class*="-toggle"] span,
 html[data-theme="dark"] .icon-button {
   color: #f5f1e6 !important;
 }
+
+/* ---------------------------------------------- calmer palette pass
+   The first brutalist palette shouted. Same geometry, softer inks. */
+html[data-theme="light"] {
+  --nb-bg: #e6e0d2;
+  --nb-surface: #f6f3ea;
+  --nb-ink: #1c1a17;
+  --nb-muted: #57524a;
+  --nb-accent: #dcb45c;
+  --nb-accent-2: #cf8f9e;
+  --nb-accent-3: #8fadc0;
+  --nb-shadow: #1c1a17;
+}
+
+html[data-theme="dark"] {
+  --nb-bg: #131312;
+  --nb-surface: #1c1c1a;
+  --nb-ink: #e7e3d8;
+  --nb-muted: #a8a294;
+  --nb-accent: #a9b96a;
+  --nb-accent-2: #b98494;
+  --nb-accent-3: #7d9bab;
+  --nb-shadow: #e7e3d8;
+}
+
+/* headline shadow: shorter and softer */
+html[data-theme] .dashboard-header h1 {
+  text-shadow: 3px 3px 0 var(--nb-accent);
+}
+
+html[data-theme="light"] .dashboard-header h1 {
+  text-shadow: 3px 3px 0 rgba(220, 180, 92, 0.85);
+}
+
+/* standfirst blocks: tinted, not solid */
+html[data-theme] .bento-tile {
+  background: var(--nb-surface);
+  border-top-width: 6px;
+}
+
+html[data-theme] .bento-tile:nth-child(1) { background: var(--nb-surface); border-top-color: var(--nb-accent); }
+html[data-theme] .bento-tile:nth-child(2) { background: var(--nb-surface); border-top-color: var(--nb-accent-3); }
+html[data-theme] .bento-tile:nth-child(3) { background: var(--nb-surface); border-top-color: var(--nb-accent-2); }
+
+html[data-theme] .bento-tile h3 { color: var(--nb-ink); }
+html[data-theme] .bento-tile p { color: var(--nb-muted); }
+
+/* stickers and slugs: less glare */
+html[data-theme] .dashboard-kicker,
+html[data-theme] .dashboard-badge,
+html[data-theme] .tool-search__count,
+html[data-theme] .tool-tag,
+html[data-theme] .tool-icon,
+html[data-theme] .utility-kicker,
+html[data-theme] .control-button.primary,
+html[data-theme] .filter-chip[aria-pressed="true"] {
+  color: #1c1a17;
+}
+
+html[data-theme] .dashboard-kicker { background: var(--nb-accent-2); }
+html[data-theme] .dashboard-badge,
+html[data-theme] .tool-search__count { background: var(--nb-accent); }
+html[data-theme] .tool-tag { background: var(--nb-accent-3); }
+html[data-theme] .tool-icon { background: var(--nb-accent); }
+
+/* softer hatch */
+html[data-theme] body {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 24px, rgba(128, 128, 128, 0.03) 24px 25px),
+    var(--nb-bg);
+}
+
+/* hover shadow: ink, not accent */
+html[data-theme] .tool-card:hover,
+html[data-theme] .tool-card:focus-visible {
+  box-shadow: 8px 8px 0 var(--nb-shadow);
+}
+
+/* the headline's offset shadow was still the brightest thing on the page */
+html[data-theme="light"] .dashboard-header h1 {
+  text-shadow: 2px 2px 0 rgba(220, 180, 92, 0.65);
+}
+
+html[data-theme="dark"] .dashboard-header h1 {
+  text-shadow: 2px 2px 0 rgba(169, 185, 106, 0.45);
+}
+
+html[data-theme] .dashboard-kicker {
+  background: var(--nb-surface);
+  color: var(--nb-accent-2);
+  border-color: var(--nb-accent-2);
+}
+
+html[data-theme] .tool-icon {
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  border-color: var(--nb-ink);
+}
+
+html[data-theme] .filter-chip[aria-pressed="true"] {
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  border-color: var(--nb-accent);
+  box-shadow: inset 0 -4px 0 var(--nb-accent), 3px 3px 0 var(--nb-shadow);
+}
