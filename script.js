@@ -206,6 +206,32 @@ toolCards.forEach((card, index) => {
   }
 });
 
+attachCardTilt();
+
+// Subtle pointer tilt on the cards. Transform only, rAF-throttled, and off for
+// touch devices and anyone who asked for reduced motion.
+const TILT_MAX = 6;
+let tiltFrame = 0;
+
+function attachCardTilt() {
+  if (prefersReducedMotion || window.matchMedia("(hover: none)").matches) return;
+  toolCards.forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      if (tiltFrame) return;
+      tiltFrame = window.requestAnimationFrame(() => {
+        tiltFrame = 0;
+        const rect = card.getBoundingClientRect();
+        const px = (event.clientX - rect.left) / rect.width - 0.5;
+        const py = (event.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(700px) rotateX(${(-py * TILT_MAX).toFixed(2)}deg) rotateY(${(px * TILT_MAX).toFixed(2)}deg) translateY(-2px)`;
+      });
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "";
+    });
+  });
+}
+
 function handleMotionPreferenceChange(event) {
   prefersReducedMotion = event.matches;
   flipDuration = prefersReducedMotion ? 0 : 820;
@@ -6041,6 +6067,24 @@ const TOOL_CATEGORIES = {
 
 const CATEGORY_ORDER = ["All", "Time", "Dates", "Maths", "Money", "Text", "Images", "Developer", "Security", "Productivity", "Skill", "Fun", "Files"];
 
+// One hue per category so the chip row reads as a colour key, not a wall of grey.
+const CHIP_HUES = {
+  All: 265,
+  Time: 200,
+  Dates: 45,
+  Maths: 160,
+  Money: 130,
+  Text: 300,
+  Images: 330,
+  Developer: 190,
+  Security: 12,
+  Productivity: 240,
+  Skill: 280,
+  Fun: 350,
+  Files: 220,
+  Other: 100,
+};
+
 const toolSearchInput = document.querySelector("[data-tool-search]");
 const toolSearchCount = document.querySelector("[data-tool-search-count]");
 const toolSearchEmpty = document.querySelector("[data-tool-search-empty]");
@@ -6099,7 +6143,8 @@ if (toolSearchInput) {
       .filter((name) => name === "All" || counts[name])
       .map((name) => {
         const total = name === "All" ? cards.length : counts[name];
-        return `<button type="button" class="filter-chip" data-filter="${name}" aria-pressed="${name === "All"}">${name}<span>${total}</span></button>`;
+        const chipHue = CHIP_HUES[name] ?? 265;
+        return `<button type="button" class="filter-chip" data-filter="${name}" style="--chip-hue:${chipHue}" aria-pressed="${name === "All"}">${name}<span>${total}</span></button>`;
       })
       .join("");
 

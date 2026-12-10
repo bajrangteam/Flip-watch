@@ -36,11 +36,19 @@ body {
 body {
   margin: 0;
   background:
+    /* film grain */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E") 0 0 / 160px 160px,
+    /* aurora mesh */
+    radial-gradient(60% 55% at 12% 8%, hsl(265 85% 62% / var(--aurora-1, 0.22)), transparent 70%),
+    radial-gradient(55% 50% at 88% 18%, hsl(190 85% 55% / var(--aurora-2, 0.16)), transparent 72%),
+    radial-gradient(60% 60% at 50% 105%, hsl(325 80% 58% / var(--aurora-3, 0.14)), transparent 72%),
+    /* paper grid */
     radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.055) 1px, transparent 0) 0 0 / 26px 26px,
     radial-gradient(circle at 1px 1px, rgba(124, 92, 255, 0.05) 1px, transparent 0) 13px 13px / 26px 26px,
     linear-gradient(118deg, rgba(22, 52, 47, 0.42), transparent 34%, rgba(31, 27, 60, 0.3) 78%, transparent),
     linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 34%),
-    linear-gradient(145deg, rgb(8, 18, 15), var(--bg) 48%, var(--bg-blue) 80%, rgb(6, 16, 13));
+    linear-gradient(145deg, rgb(8, 18, 15), var(--bg) 48%, var(--bg-blue) 80%, rgb(6, 16, 13)),
+    radial-gradient(120% 100% at 50% 40%, transparent 45%, rgba(0, 0, 0, 0.45) 100%);
   color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -5549,4 +5557,107 @@ html[data-theme] .utility-panel > *:not(.util-art) {
 @media (prefers-reduced-motion: reduce) {
   html[data-theme] .util-art { animation: none; }
   html[data-theme] .tool-card .tool-art { transition: none; }
+}
+
+/* ---------------------------------------------- visual polish pass */
+html[data-theme] .dashboard-header { position: relative; }
+
+html[data-theme] .dashboard-header::before {
+  content: "";
+  position: absolute;
+  left: -8%;
+  top: -40%;
+  width: 70%;
+  height: 220%;
+  background: radial-gradient(closest-side, hsl(265 90% 62% / var(--hero-glow, 0.22)), transparent 78%);
+  filter: blur(26px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* cards: deeper, layered depth + inner highlight */
+html[data-theme] .tool-card {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 10px 24px -18px rgba(0, 0, 0, 0.75),
+    0 2px 6px -4px rgba(0, 0, 0, 0.5);
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+html[data-theme] .tool-card:hover {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 22px 40px -24px rgba(0, 0, 0, 0.85),
+    0 6px 14px -8px hsl(var(--tool-hue, 265) 80% 50% / 0.35);
+}
+
+/* staggered entrance */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+html[data-theme] .tool-card {
+  animation: card-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(min(var(--card-index, 0), 12) * 38ms);
+}
+
+/* category chips get their own hue */
+html[data-theme] .filter-chip {
+  --chip-hue: 265;
+  border-color: hsl(var(--chip-hue) 70% 60% / 0.28);
+}
+
+html[data-theme] .filter-chip[aria-pressed="true"] {
+  background: linear-gradient(135deg, hsl(var(--chip-hue) 85% 58%), hsl(var(--chip-hue) 75% 48%));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 16px -10px hsl(var(--chip-hue) 85% 55% / 0.9);
+}
+
+html[data-theme] .filter-chip span {
+  background: hsl(var(--chip-hue) 60% 55% / 0.16);
+  color: inherit;
+}
+
+/* search focus glow */
+html[data-theme] .tool-search:focus-within,
+html[data-theme] .search-field:focus-within {
+  box-shadow: 0 0 0 3px hsl(265 90% 62% / 0.22), 0 12px 30px -22px hsl(265 90% 62% / 0.8);
+  border-color: hsl(265 90% 62% / 0.45);
+}
+
+/* tool heading accent in the tool's own hue */
+html[data-theme] .utility-heading {
+  position: relative;
+  padding-bottom: 14px;
+}
+
+html[data-theme] .utility-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 84px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, hsl(var(--panel-hue, 265) 90% 62%), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .tool-card { animation: none; transition: none; }
+  html[data-theme] .dashboard-header::before { filter: none; }
+}
+
+
+/* the aurora is tuned per theme: rich in dark, a hint of colour in light */
+html[data-theme="light"] body {
+  --aurora-1: 0.09;
+  --aurora-2: 0.06;
+  --aurora-3: 0.05;
+  --hero-glow: 0.12;
 }
