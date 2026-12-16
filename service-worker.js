@@ -7,7 +7,7 @@
  *    network, falling back to a query-insensitive cache hit when offline.
  *  - Cross-origin requests (e.g. Unsplash) are left to the network.
  */
-const CACHE = "flip-watch-v10";
+const CACHE = "flip-watch-v11";
 
 const CORE = [
   "./",
@@ -18,6 +18,8 @@ const CORE = [
   "./pdf-reader/vendor/pdf.js",
   "./pdf-reader/vendor/pdf.worker.js",
   "./manifest.json",
+  "./favicon.svg",
+  "./favicon-32.png",
   "./icon-192.png",
   "./icon-512.png",
   "./icon-maskable-512.png",

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Flip Watch">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#g)"/>
+  <rect x="12" y="16" width="40" height="32" rx="7" fill="#ffffff"/>
+  <rect x="12" y="30.6" width="40" height="3.2" fill="#1d4ed8"/>
+  <circle cx="11.4" cy="32.2" r="2.4" fill="#ffffff"/>
+  <circle cx="52.6" cy="32.2" r="2.4" fill="#ffffff"/>
+  <rect x="30.4" y="21.5" width="3.4" height="11" rx="1.7" fill="#0f172a"/>
+  <rect x="30.4" y="30.2" width="11" height="3.4" rx="1.7" fill="#0f172a"/>
+</svg>
