@@ -187,6 +187,7 @@ const TOOL_ART = {
   imgcolour: "pickcolour",
   qrcode: "qr",
   stats: "statistics",
+  dates: "datecalc",
 };
 
 const toolArtFor = (kind) => `url("assets/art/${TOOL_ART[kind] || kind}.svg")`;
