@@ -215,6 +215,23 @@ toolCards.forEach((card, index) => {
 
 attachCardTilt();
 
+/* Low-end detection: few cores or little memory -> light mode (no 3D, no
+   masks, no blur, cheaper background). Purely a heuristic, and the customiser
+   can still override motion. */
+(function detectLowEnd() {
+  try {
+    const cores = navigator.hardwareConcurrency || 4;
+    const mem = navigator.deviceMemory || 4;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    // Only genuinely weak devices: most phones report 4-8 cores and run the
+    // full look fine. 2 cores or 2 GB is the line where the 3D deck and the
+    // masks start to cost real frames.
+    if (cores <= 2 || mem <= 2 || saveData) {
+      document.documentElement.dataset.lowend = "1";
+    }
+  } catch (error) { /* nothing to do */ }
+})();
+
 /* ------------------------------------------------- workbench 3D layer */
 (function workbench() {
   const root = document.documentElement;

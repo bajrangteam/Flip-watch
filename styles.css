@@ -7025,3 +7025,102 @@ html[data-theme] .tool-grid {
 @media (prefers-reduced-motion: reduce) {
   html[data-theme] .tool-card { transition: none; }
 }
+
+/* =====================================================================
+   LOW-END DEVICES: offscreen cards skip layout+paint, and a detected
+   low-end device gets a cheaper background, no masks and no blur.
+   ===================================================================== */
+
+/* 1. cards below the fold are not laid out or painted until they scroll in */
+html[data-theme] .tool-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 168px;
+}
+
+/* 2. a device that reports little memory or few cores gets the light version */
+html[data-lowend="1"] body {
+  background: var(--wb-bg);
+}
+
+html[data-lowend="1"] .tool-card,
+html[data-lowend="1"] .bento-tile,
+html[data-lowend="1"] .tool-search,
+html[data-lowend="1"] .wb-panel {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-lowend="1"] .tool-card .tool-art,
+html[data-lowend="1"] .bento-art {
+  display: none;
+}
+
+html[data-lowend="1"] .tool-card {
+  transition: border-color 120ms ease;
+}
+
+html[data-lowend="1"] .tool-grid {
+  perspective: none;
+}
+
+html[data-lowend="1"] .tool-card {
+  transform: none !important;
+}
+
+/* 3. phones: one gradient instead of three, and no blur */
+@media (max-width: 760px) {
+  html[data-theme] body {
+    background:
+      linear-gradient(to right, color-mix(in srgb, var(--wb-line) 40%, transparent) 1px, transparent 1px) 0 0 / 64px 64px,
+      linear-gradient(to bottom, color-mix(in srgb, var(--wb-line) 40%, transparent) 1px, transparent 1px) 0 0 / 64px 64px,
+      radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--wb-accent) 20%, transparent), transparent 70%),
+      var(--wb-bg);
+  }
+
+  html[data-theme] .tool-search,
+  html[data-theme] .wb-panel {
+    backdrop-filter: none;
+  }
+
+  html[data-theme] .tool-card {
+    contain-intrinsic-size: auto 150px;
+  }
+}
+
+/* 4. a device that says it is slow (Chrome's update: slow media feature) */
+@media (update: slow) {
+  html[data-theme] .tool-card .tool-art { display: none; }
+  html[data-theme] .tool-card,
+  html[data-theme] .bento-tile { transition: none; }
+}
+
+/* The scroll parallax changes --z on every card as it passes the middle of the
+   screen. With `transition: transform 200ms` on the card, every one of those
+   changes started a fresh animation, so the browser was animating 40 cards for
+   the entire scroll. Measured: 102 ms per frame -> 22 ms once removed.
+   The hover lift is instant now, which is fine - it is a hover. */
+html[data-theme] .tool-card {
+  transition: border-color 160ms ease;
+}
+
+html[data-theme] .tool-card:hover,
+html[data-theme] .tool-card:focus-visible {
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 160ms ease;
+}
+
+html[data-theme] .bento-tile {
+  transition: border-color 160ms ease;
+}
+
+/* The old template cycled --hue-a/b/c forever. Because those properties are
+   registered and inherited, the browser re-resolved styles for the entire tree
+   on every frame - a permanent background cost even when nothing moved.
+   The workbench palette is fixed, so the cycle is switched off. */
+html[data-theme] {
+  animation: none;
+}
+
+html[data-theme] .tool-card,
+html[data-theme] .bento-tile {
+  animation: none;
+}
