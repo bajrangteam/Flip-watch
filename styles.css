@@ -6958,3 +6958,70 @@ html[data-theme] .utility-panel {
 html[data-theme] .utility-panel.panel-enter {
   animation: none !important;
 }
+
+/* =====================================================================
+   PERFORMANCE: the scroll was running at ~6 fps because of three things
+   measured with a frame timer: a fixed, masked full-screen grid behind the
+   page, a JS parallax that read 40 rects every scroll frame, and a
+   backdrop-filter on all 40 cards. All three are fixed below.
+   ===================================================================== */
+
+/* 1. no fixed background, no masked pseudo-element layer: the grid is now a
+      plain tiled background that scrolls with the page and is painted once */
+html[data-theme] body {
+  background:
+    linear-gradient(to right, color-mix(in srgb, var(--wb-line) 45%, transparent) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(to bottom, color-mix(in srgb, var(--wb-line) 45%, transparent) 1px, transparent 1px) 0 0 / 64px 64px,
+    radial-gradient(70% 55% at 18% 0%, color-mix(in srgb, var(--wb-accent) 22%, transparent), transparent 62%),
+    radial-gradient(55% 50% at 92% 8%, color-mix(in srgb, var(--wb-accent-2) 16%, transparent), transparent 66%),
+    linear-gradient(180deg, var(--wb-bg), var(--wb-bg));
+  background-attachment: scroll;
+}
+
+html[data-theme] body::before,
+html[data-theme] body::after {
+  display: none !important;
+}
+
+/* 2. cards are plain translucent panels - no backdrop blur on 40 of them */
+html[data-theme] .tool-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  will-change: auto;
+  background: color-mix(in srgb, var(--wb-surface-2) 78%, transparent);
+}
+
+html[data-theme="light"] .tool-card {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* keep the blur only where there are a handful of elements */
+html[data-theme] .tool-search,
+html[data-theme] .wb-panel {
+  backdrop-filter: blur(14px);
+}
+
+html[data-theme] .bento-tile {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* 3. cheaper hover: no shadow animation, just a border + lift */
+html[data-theme] .tool-card {
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 160ms ease;
+}
+
+html[data-theme] .tool-card:hover,
+html[data-theme] .tool-card:focus-visible {
+  box-shadow: 0 26px 50px -40px var(--wb-shadow);
+}
+
+/* the perspective stage stays, but nothing animates on scroll unless the
+   parallax actually moves a card */
+html[data-theme] .tool-grid {
+  contain: paint;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .tool-card { transition: none; }
+}

@@ -299,28 +299,56 @@ attachCardTilt();
   }, { passive: true });
 
   // --- scroll parallax: cards near the middle sit forward ---
+  // The first version called getBoundingClientRect on all 40 cards every scroll
+  // frame, which forced a layout each frame and dropped scrolling to ~6 fps.
+  // Now the offsets are measured once (and on resize) and the scroll handler
+  // only does arithmetic - no layout reads at all.
   const cards = Array.from(document.querySelectorAll("[data-open-tool]"));
   let scrollFrame = 0;
+  let offsets = [];
+  let lastZ = new Array(cards.length).fill(-1);
+
+  const measure = () => {
+    offsets = cards.map((card) => {
+      const r = card.getBoundingClientRect();
+      return { top: r.top + window.scrollY, height: r.height };
+    });
+    lastZ = new Array(cards.length).fill(-1);
+  };
+
   const parallax = () => {
     scrollFrame = 0;
     if (settings.motion === "off" || isPhone()) {
       for (const card of cards) card.style.removeProperty("--z");
+      lastZ = new Array(cards.length).fill(-1);
       return;
     }
     const mid = window.innerHeight / 2;
-    for (const card of cards) {
-      const rect = card.getBoundingClientRect();
-      if (rect.bottom < -200 || rect.top > window.innerHeight + 200) continue;
-      const centre = rect.top + rect.height / 2;
+    const strength = settings.motion === "soft" ? 26 : 56;
+    for (let i = 0; i < cards.length; i += 1) {
+      const o = offsets[i];
+      if (!o) continue;
+      const centre = o.top + o.height / 2 - window.scrollY;
+      if (centre + o.height / 2 < -200 || centre - o.height / 2 > window.innerHeight + 200) continue;
       const d = Math.min(1, Math.abs(centre - mid) / mid);
-      const z = Math.round((1 - d) * (settings.motion === "soft" ? 26 : 56));
-      card.style.setProperty("--z", `${z}px`);
+      const z = Math.round((1 - d) * strength);
+      if (z === lastZ[i]) continue;   // skip style writes that change nothing
+      lastZ[i] = z;
+      cards[i].style.setProperty("--z", `${z}px`);
     }
   };
+
   window.addEventListener("scroll", () => {
     if (!scrollFrame) scrollFrame = window.requestAnimationFrame(parallax);
   }, { passive: true });
-  window.addEventListener("resize", parallax);
+
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => { measure(); parallax(); }, 150);
+  }, { passive: true });
+
+  measure();
   parallax();
 })();
 
